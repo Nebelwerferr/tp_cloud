@@ -1,0 +1,21 @@
+creationTimestamp: '2025-11-05T02:35:41.237-08:00'
+defaultService: https://www.googleapis.com/compute/v1/projects/tpcloud-477110/global/backendBuckets/static-site-backend-bucket
+fingerprint: qkhCkUSCg94=
+hostRules:
+- hosts:
+  - '*'
+  pathMatcher: api-matcher
+id: 7101926266095703698
+kind: compute#urlMap
+name: main-lb-map
+pathMatchers:
+- defaultService: https://www.googleapis.com/compute/v1/projects/tpcloud-477110/global/backendServices/api-backend-service
+  name: api-matcher
+  pathRules:
+  - paths:
+    - /api/*
+    service: https://www.googleapis.com/compute/v1/projects/tpcloud-477110/global/backendServices/api-backend-service
+  - paths:
+    - /api/v2/*
+    service: https://www.googleapis.com/compute/v1/projects/tpcloud-477110/global/backendServices/api-backend-service
+selfLink: https://www.googleapis.com/compute/v1/projects/tpcloud-477110/global/urlMaps/main-lb-map

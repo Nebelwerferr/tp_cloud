@@ -1,0 +1,16 @@
+openapi: 3.0.0
+info:
+  title: tp-cloud-api
+  version: 1.0.0
+servers:
+  - url: https://tp-cloud-gateway.example  
+paths:
+  /hello:
+    get:
+      summary: Hello proxifié vers la racine
+      x-google-backend:
+        address: https://backend-api-234274821635.europe-west1.run.app
+        path_translation: CONSTANT_ADDRESS  
+      responses:
+        '200':
+          description: OK
